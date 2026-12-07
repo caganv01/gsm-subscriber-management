@@ -1,0 +1,14 @@
+# Generated build outputs
+/build/
+*.exe
+*.o
+*.obj
+*.pdb
+*.ilk
+*.out
+a.out
+
+# Local editor and operating-system files
+*.swp
+.DS_Store
+Thumbs.db
