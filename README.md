@@ -1,50 +1,32 @@
 # GSM Subscriber Management System
 
-An individual assignment developed for a second-year university C programming course.
+[Türkçe](#turkce) · [English](#english)
 
-The project uses a console-based subscriber management scenario to practice structured programming, structs, arrays, string handling, searching, and sorting. It is preserved as an academic project showing my work at that stage of learning C.
+<a id="turkce"></a>
+## Türkçe
 
-## Features
+Üniversitede 2. sınıf C programlama dersi kapsamında bireysel olarak hazırladığım konsol tabanlı abone yönetim ödevi.
 
-- Add, search, update, and delete subscriber records.
-- Search by name, surname, or identification number.
-- Report operator changes for a selected year.
-- Count subscribers considered loyal to each operator using the program's comparison rules.
-- Rank campaigns by subscriber count using bubble sort.
+Struct, dizi, fonksiyon ve string işlemlerini; doğrusal arama, dizi kaydırma ve bubble sort ile uyguladım. Arayüz ve kaynak kod yorumları Türkçe.
 
-The console interface and original source comments are in Turkish.
+### Özellikler
 
-## C concepts practiced
+- Abone ekleme, silme ve güncelleme
+- İsim, soyisim veya kimlik numarasıyla arama
+- Belirli bir yıldaki operatör değişikliklerini raporlama
+- Operatör bazında sadakat raporu
+- Kampanyaları abone sayısına göre sıralama
 
-| Concept | Use in the assignment |
-| --- | --- |
-| Structs and nested structs | Subscriber records and dates |
-| Fixed-size arrays | Subscriber storage and campaign counts |
-| Functions and control flow | Menu dispatch and separate operations |
-| Strings and pointers | Field comparisons, input, and updates |
-| Linear search | Finding subscribers and matching campaign names |
-| Array shifting | Closing the gap after a record is deleted |
-| Bubble sort | Sorting campaign counts in descending order |
+### Dosyalar
 
-## Repository structure
+- [src/main.c](src/main.c): Menü, abone işlemleri ve raporlar
+- [src/veri_seti.h](src/veri_seti.h): Veri yapıları ve başlangıç kayıtları
 
-```text
-.
-├── README.md
-├── LICENSE
-├── .gitignore
-└── src/
-    ├── main.c          # Menu, subscriber operations, and reports
-    └── veri_seti.h     # Record types and initial subscriber data
-```
+### Derleme ve çalıştırma
 
-The submitted C source is stored as `src/main.c`; the original header name is retained so its include remains valid. Source contents are preserved. Only file locations, names, and repository documentation have been organized.
+GCC kurulu olmalı. Repo kökünde aşağıdaki komutları çalıştır:
 
-## Build and run
-
-Install GCC and make sure `gcc` is available in your terminal. Run the commands below from the repository root after downloading or cloning it.
-
-### Windows — PowerShell with MinGW-w64
+**Windows / PowerShell**
 
 ```powershell
 New-Item -ItemType Directory -Force build | Out-Null
@@ -52,7 +34,7 @@ gcc -std=c11 -Wall -Wextra -Wpedantic src/main.c -o build/gsm-subscriber-system.
 .\build\gsm-subscriber-system.exe
 ```
 
-### Linux / macOS — shell with GCC
+**Linux / macOS**
 
 ```sh
 mkdir -p build
@@ -60,42 +42,55 @@ gcc -std=c11 -Wall -Wextra -Wpedantic src/main.c -o build/gsm-subscriber-system
 ./build/gsm-subscriber-system
 ```
 
-The program requests the `turkish` locale. Availability and Turkish character display depend on the operating system, terminal, and compiler configuration.
+Menüden işlem seçilir; `6` ve `7` raporları gösterir, `0` programdan çıkar. Program 100 başlangıç kaydıyla açılır; yapılan değişiklikler bellekte tutulur ve program kapanınca kaybolur.
 
-## Usage
+### Lisans
 
-The program starts with 100 records from the bundled header. Select an operation from the menu:
+[MIT](LICENSE)
 
-| Option | Operation |
-| --- | --- |
-| `1` | Add a subscriber |
-| `2` | Delete a subscriber |
-| `3` | Update subscriber details |
-| `4` | Search subscribers |
-| `5` | Report operator changes for a year |
-| `6` | Show operator loyalty counts |
-| `7` | Show campaign popularity |
-| `0` | Exit |
+---
 
-For a first run, choose `6` or `7` to view a report, then `0` to exit. Subscriber operations ask for additional fields.
+## English
 
-## Scope and limitations
+A console-based subscriber management assignment I developed individually for my second-year university C programming course.
 
-- Data is held in memory. Changes are lost when the program exits; there is no database or file persistence.
-- The subscriber array has a fixed capacity of 1,000 records. Campaign reporting uses a separate fixed-size array.
-- Input handling reflects the original coursework. Some string reads are unbounded and input conversion checks are incomplete; invalid input needs further review.
+I practiced structs, arrays, functions, and string handling through linear search, array shifting, and bubble sort. The interface and source comments are in Turkish.
 
-## Verification
+### Features
 
-Verified on Windows with MinGW-w64 GCC 16.1.0:
+- Add, delete, and update subscribers
+- Search by name, surname, or identification number
+- Report operator changes for a selected year
+- Show operator loyalty counts
+- Rank campaigns by subscriber count
 
-- Compilation with `-std=c11 -Wall -Wextra -Wpedantic` succeeded.
-- Opening the menu and exiting with `0` succeeded.
-- An invalid numeric menu choice returned to the menu.
-- Operator loyalty and campaign popularity reports completed, followed by a normal exit.
+### Files
 
-The compiler reported signed/unsigned comparison warnings in loops using `strlen`. These original warnings remain for future review. Add, edit, delete, and search flows have not been comprehensively tested in this repository cleanup. The Linux/macOS commands have not been tested here.
+- [src/main.c](src/main.c): Menu, subscriber operations, and reports
+- [src/veri_seti.h](src/veri_seti.h): Data structures and initial records
 
-## License
+### Build and run
 
-[MIT](LICENSE).
+Install GCC and run these commands from the repository root:
+
+**Windows / PowerShell**
+
+```powershell
+New-Item -ItemType Directory -Force build | Out-Null
+gcc -std=c11 -Wall -Wextra -Wpedantic src/main.c -o build/gsm-subscriber-system.exe
+.\build\gsm-subscriber-system.exe
+```
+
+**Linux / macOS**
+
+```sh
+mkdir -p build
+gcc -std=c11 -Wall -Wextra -Wpedantic src/main.c -o build/gsm-subscriber-system
+./build/gsm-subscriber-system
+```
+
+Choose an operation from the menu; `6` and `7` show reports, and `0` exits. The program starts with 100 records. Changes are held in memory and are lost when the program closes.
+
+### License
+
+[MIT](LICENSE)
